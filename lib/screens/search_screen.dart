@@ -12,7 +12,7 @@ class SearchScreen extends StatefulWidget {
 }
 
 class _SearchScreenState extends State<SearchScreen> {
-  // 0 = Drinks tab, 1 = Orders tab
+  // 0 = Cafes tab, 1 = Favourites tab
   int _tab = 0;
 
   @override
@@ -28,8 +28,8 @@ class _SearchScreenState extends State<SearchScreen> {
             const SizedBox(height: 20),
 
             AppTabs(
-              firstTab: 'Drinks',
-              secondTab: 'Orders',
+              firstTab: 'Cafes',
+              secondTab: 'Favourites',
               selectedIndex: _tab,
               onChanged: (index) {
                 setState(() {
@@ -42,12 +42,12 @@ class _SearchScreenState extends State<SearchScreen> {
             // text changes depending on the tab (ternary operator)
             AppTextIcon(
               icon: Icons.local_cafe,
-              text: _tab == 0 ? 'Drink name' : 'Order number',
+              text: _tab == 0 ? 'Cafe name' : 'Favourite cafe',
             ),
             const SizedBox(height: 12),
             AppTextIcon(
-              icon: Icons.access_time,
-              text: _tab == 0 ? 'Size' : 'Pickup time',
+              icon: Icons.location_on,
+              text: _tab == 0 ? 'Area' : 'Cafe number',
             ),
             const SizedBox(height: 20),
 
@@ -60,7 +60,7 @@ class _SearchScreenState extends State<SearchScreen> {
               ),
               child: Center(
                 child: Text(
-                  _tab == 0 ? 'Find drinks' : 'Find orders',
+                  _tab == 0 ? 'Find cafes' : 'Find favourites',
                   style: const TextStyle(
                     color: Colors.white,
                     fontWeight: FontWeight.bold,

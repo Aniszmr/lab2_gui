@@ -1,16 +1,17 @@
 import 'package:flutter/material.dart';
 import '../utils/app_styles.dart';
 import 'app_layout_builder.dart';
+import 'cafe_image.dart';
 import 'info_column.dart';
 
-// the ticket-shaped card for one order.
-// top part = drink + photo, middle = dashes with two half circles,
-// bottom part = order number, pickup time and price
+// the ticket-shaped "cafe pass" card.
+// top part = cafe name + photo, middle = dashes with two half circles,
+// bottom part = cafe number, opening hours and price range
 class CoffeeTicket extends StatelessWidget {
-  final Map<String, dynamic> drink;
+  final Map<String, dynamic> cafe;
   final bool isColor; // false = dark ticket, true = light ticket
 
-  const CoffeeTicket({super.key, required this.drink, this.isColor = false});
+  const CoffeeTicket({super.key, required this.cafe, this.isColor = false});
 
   @override
   Widget build(BuildContext context) {
@@ -45,14 +46,14 @@ class CoffeeTicket extends StatelessWidget {
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         Text(
-                          drink['name'],
+                          cafe['name'],
                           maxLines: 1,
                           overflow: TextOverflow.ellipsis,
                           style: AppStyles.headLine2.copyWith(color: mainText),
                         ),
                         const SizedBox(height: 4),
                         Text(
-                          '${drink['size']}  |  RM ${drink['price']}',
+                          '${cafe['area']}  |  ★ ${cafe['rating']}',
                           style: AppStyles.headLine4.copyWith(
                             color: isColor
                                 ? Colors.grey.shade600
@@ -64,11 +65,10 @@ class CoffeeTicket extends StatelessWidget {
                   ),
                   const SizedBox(width: 12),
                   ClipOval(
-                    child: Image.asset(
-                      drink['image'],
+                    child: CafeImage(
+                      path: cafe['image'],
                       width: 48,
                       height: 48,
-                      fit: BoxFit.cover,
                     ),
                   ),
                 ],
@@ -133,19 +133,19 @@ class CoffeeTicket extends StatelessWidget {
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
                   InfoColumn(
-                    value: '#${drink['order_no']}',
-                    label: 'Order no',
+                    value: '#${cafe['cafe_no']}',
+                    label: 'Cafe no',
                     isColor: isColor,
                   ),
                   InfoColumn(
-                    value: drink['pickup'],
-                    label: 'Pickup in',
+                    value: cafe['hours'],
+                    label: 'Open hours',
                     isColor: isColor,
                     align: CrossAxisAlignment.center,
                   ),
                   InfoColumn(
-                    value: 'RM ${drink['price']}',
-                    label: 'Price',
+                    value: cafe['price_range'],
+                    label: 'Price range',
                     isColor: isColor,
                     align: CrossAxisAlignment.end,
                   ),

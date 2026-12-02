@@ -1,9 +1,10 @@
 import 'package:flutter/material.dart';
 import '../utils/app_data.dart';
 import '../utils/app_styles.dart';
+import '../widgets/cafe_image.dart';
 import '../widgets/info_column.dart';
 
-// detail page for one drink, built with CustomScrollView.
+// detail page for one cafe, built with CustomScrollView.
 // the big image collapses into the app bar when you scroll,
 // and the back button comes from the SliverAppBar automatically.
 class DrinkDetailScreen extends StatelessWidget {
@@ -14,7 +15,7 @@ class DrinkDetailScreen extends StatelessWidget {
     // index passed from the previous screen
     final args = ModalRoute.of(context)!.settings.arguments;
     final index = args is int ? args : 0;
-    final drink = AppData.drinks[index];
+    final cafe = AppData.cafes[index];
 
     return Scaffold(
       backgroundColor: AppStyles.bgColor,
@@ -26,8 +27,8 @@ class DrinkDetailScreen extends StatelessWidget {
             backgroundColor: AppStyles.darkBrown,
             foregroundColor: Colors.white,
             flexibleSpace: FlexibleSpaceBar(
-              title: Text(drink['name']),
-              background: Image.asset(drink['image'], fit: BoxFit.cover),
+              title: Text(cafe['name']),
+              background: CafeImage(path: cafe['image']),
             ),
           ),
           SliverToBoxAdapter(
@@ -40,19 +41,19 @@ class DrinkDetailScreen extends StatelessWidget {
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
                       InfoColumn(
-                        value: drink['size'],
-                        label: 'Size',
+                        value: cafe['area'],
+                        label: 'Area',
                         isColor: true,
                       ),
                       InfoColumn(
-                        value: drink['milk'],
-                        label: 'Milk',
+                        value: cafe['hours'],
+                        label: 'Open hours',
                         isColor: true,
                         align: CrossAxisAlignment.center,
                       ),
                       InfoColumn(
-                        value: 'RM ${drink['price']}',
-                        label: 'Price',
+                        value: cafe['price_range'],
+                        label: 'Price range',
                         isColor: true,
                         align: CrossAxisAlignment.end,
                       ),
@@ -62,9 +63,13 @@ class DrinkDetailScreen extends StatelessWidget {
                     padding: EdgeInsets.symmetric(vertical: 16),
                     child: Divider(),
                   ),
-                  Text('About this drink', style: AppStyles.headLine2),
+                  Text('Specialty', style: AppStyles.headLine2),
                   const SizedBox(height: 8),
-                  Text(drink['description'], style: AppStyles.headLine4),
+                  Text(cafe['specialty'], style: AppStyles.headLine4),
+                  const SizedBox(height: 20),
+                  Text('About this cafe', style: AppStyles.headLine2),
+                  const SizedBox(height: 8),
+                  Text(cafe['description'], style: AppStyles.headLine4),
                   const SizedBox(height: 400), // extra space so it can scroll
                 ],
               ),

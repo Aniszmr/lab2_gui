@@ -4,8 +4,8 @@ import '../utils/app_styles.dart';
 import '../widgets/coffee_ticket.dart';
 import '../widgets/info_column.dart';
 
-// shows one ticket in more detail.
-// the index of the tapped ticket comes in through the route arguments.
+// shows one cafe pass in more detail.
+// the index of the tapped cafe comes in through the route arguments.
 class TicketDetailScreen extends StatefulWidget {
   const TicketDetailScreen({super.key});
 
@@ -14,7 +14,7 @@ class TicketDetailScreen extends StatefulWidget {
 }
 
 class _TicketDetailScreenState extends State<TicketDetailScreen> {
-  int ticketIndex = 0;
+  int cafeIndex = 0;
 
   // the route arguments are only available here (not in initState),
   // so this is where I grab the index that was passed
@@ -23,18 +23,18 @@ class _TicketDetailScreenState extends State<TicketDetailScreen> {
     super.didChangeDependencies();
     final args = ModalRoute.of(context)!.settings.arguments;
     if (args is int) {
-      ticketIndex = args;
+      cafeIndex = args;
     }
   }
 
   @override
   Widget build(BuildContext context) {
-    final drink = AppData.drinks[ticketIndex];
+    final cafe = AppData.cafes[cafeIndex];
 
     return Scaffold(
       backgroundColor: AppStyles.bgColor,
       appBar: AppBar(
-        title: const Text('Order details'),
+        title: const Text('Cafe pass'),
         backgroundColor: AppStyles.cardColor,
       ),
       body: ListView(
@@ -43,7 +43,7 @@ class _TicketDetailScreenState extends State<TicketDetailScreen> {
           // light version of the ticket
           Align(
             alignment: Alignment.centerLeft,
-            child: CoffeeTicket(drink: drink, isColor: true),
+            child: CoffeeTicket(cafe: cafe, isColor: true),
           ),
           const SizedBox(height: 20),
 
@@ -60,13 +60,13 @@ class _TicketDetailScreenState extends State<TicketDetailScreen> {
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
                     InfoColumn(
-                      value: drink['milk'],
-                      label: 'Milk',
+                      value: cafe['specialty'],
+                      label: 'Specialty',
                       isColor: true,
                     ),
                     InfoColumn(
-                      value: drink['sweetness'],
-                      label: 'Sweetness',
+                      value: cafe['area'],
+                      label: 'Area',
                       isColor: true,
                       align: CrossAxisAlignment.end,
                     ),
@@ -76,9 +76,9 @@ class _TicketDetailScreenState extends State<TicketDetailScreen> {
                   padding: EdgeInsets.symmetric(vertical: 16),
                   child: Divider(),
                 ),
-                Text('About this drink', style: AppStyles.headLine3),
+                Text('About this cafe', style: AppStyles.headLine3),
                 const SizedBox(height: 8),
-                Text(drink['description'], style: AppStyles.headLine4),
+                Text(cafe['description'], style: AppStyles.headLine4),
               ],
             ),
           ),

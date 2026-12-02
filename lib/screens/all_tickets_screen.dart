@@ -4,8 +4,8 @@ import '../utils/app_routes.dart';
 import '../utils/app_styles.dart';
 import '../widgets/coffee_ticket.dart';
 
-// opened from "View all" on the Menu tab.
-// shows every ticket in a vertical list. The AppBar gives a back button for free.
+// opened from "View all" on Saved cafes.
+// shows every cafe pass in a vertical list. The AppBar gives a back button for free.
 class AllTicketsScreen extends StatelessWidget {
   const AllTicketsScreen({super.key});
 
@@ -14,12 +14,12 @@ class AllTicketsScreen extends StatelessWidget {
     return Scaffold(
       backgroundColor: AppStyles.bgColor,
       appBar: AppBar(
-        title: const Text('All orders'),
+        title: const Text('Saved cafes'),
         backgroundColor: AppStyles.cardColor,
       ),
       body: ListView.builder(
         padding: const EdgeInsets.all(20),
-        itemCount: AppData.drinks.length,
+        itemCount: AppData.cafes.length,
         itemBuilder: (context, index) {
           return Padding(
             padding: const EdgeInsets.only(bottom: 16),
@@ -31,7 +31,7 @@ class AllTicketsScreen extends StatelessWidget {
               ),
               child: Align(
                 alignment: Alignment.centerLeft,
-                child: CoffeeTicket(drink: AppData.drinks[index]),
+                child: CoffeeTicket(cafe: AppData.cafes[index]),
               ),
             ),
           );

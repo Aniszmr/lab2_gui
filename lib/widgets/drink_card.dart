@@ -1,16 +1,17 @@
 import 'package:flutter/material.dart';
 import '../utils/app_styles.dart';
+import 'cafe_image.dart';
 
-// reusable card with a photo, name and price (like the hotel card in the video).
+// reusable card with a photo, cafe name, area and rating.
 // width can be set for the horizontal list, or left empty inside the grid.
 class DrinkCard extends StatelessWidget {
-  final Map<String, dynamic> drink;
+  final Map<String, dynamic> cafe;
   final double? width;
   final double imageHeight;
 
   const DrinkCard({
     super.key,
-    required this.drink,
+    required this.cafe,
     this.width,
     this.imageHeight = 150,
   });
@@ -31,16 +32,15 @@ class DrinkCard extends StatelessWidget {
         children: [
           ClipRRect(
             borderRadius: BorderRadius.circular(12),
-            child: Image.asset(
-              drink['image'],
+            child: CafeImage(
+              path: cafe['image'],
               height: imageHeight,
               width: double.infinity,
-              fit: BoxFit.cover,
             ),
           ),
           const SizedBox(height: 10),
           Text(
-            drink['name'],
+            cafe['name'],
             maxLines: 1,
             overflow: TextOverflow.ellipsis,
             style: AppStyles.headLine3.copyWith(
@@ -50,7 +50,9 @@ class DrinkCard extends StatelessWidget {
           ),
           const SizedBox(height: 4),
           Text(
-            'RM ${drink['price']}',
+            '${cafe['area']}  |  ★ ${cafe['rating']}',
+            maxLines: 1,
+            overflow: TextOverflow.ellipsis,
             style: AppStyles.headLine4.copyWith(color: AppStyles.orange),
           ),
         ],

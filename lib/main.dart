@@ -18,7 +18,7 @@ class MyApp extends StatelessWidget {
   Widget build(BuildContext context) {
     return MaterialApp(
       debugShowCheckedModeBanner: false, // remove the debug ribbon
-      title: 'Coffee Gallery',
+      title: 'Cafe Finder',
       theme: ThemeData(useMaterial3: true, colorSchemeSeed: Colors.brown),
       home: const MainShell(),
       // named routes: Navigator.pushNamed(context, name) opens these
@@ -70,7 +70,7 @@ class _MainShellState extends State<MainShell> {
         },
         items: const [
           BottomNavigationBarItem(icon: Icon(Icons.home), label: 'Home'),
-          BottomNavigationBarItem(icon: Icon(Icons.local_cafe), label: 'Menu'),
+          BottomNavigationBarItem(icon: Icon(Icons.local_cafe), label: 'Cafes'),
           BottomNavigationBarItem(icon: Icon(Icons.search), label: 'Search'),
           BottomNavigationBarItem(icon: Icon(Icons.person), label: 'Profile'),
         ],
@@ -126,6 +126,7 @@ class _GalleryPageState extends State<GalleryPage> {
   static const List<CoffeeItem> items = [
     CoffeeItem('assets/images/coffee1.jpg', 'Rise & Brew'),
     CoffeeItem('assets/images/coffee2.jpg', 'Latte Time'),
+    CoffeeItem('assets/images/coffee3.jpg', 'Coffee Break'),
   ];
 
   static const String quote = 'Good days start with good coffee.';

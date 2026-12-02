@@ -1,66 +1,55 @@
-// all the data for the menu screens, kept in one place.
-// it's a list of maps: one map = one drink (like the ticket list in the video)
+// all the data for the cafe screens, kept in one place.
+// a list of maps: one map = one cafe.
+// TODO: check the hours, rating, price range, specialty and description of each cafe
 class AppData {
-  static const List<Map<String, dynamic>> drinks = [
+  static const List<Map<String, dynamic>> cafes = [
     {
-      'name': 'Iced Latte',
-      'image': 'assets/images/coffee1.jpg',
-      'size': 'Large',
-      'price': 12,
-      'order_no': '1021',
-      'pickup': '5 min',
-      'milk': 'Oat milk',
-      'sweetness': '50%',
+      'name': 'Blacky Coffee',
+      'image': 'assets/images/blacky.jpg',
+      'area': 'Serdang',
+      'hours': '9 AM - 10 PM', // TODO
+      'rating': '4.5', // TODO
+      'price_range': 'RM 10-20', // TODO
+      'specialty': 'Iced Latte', // TODO
+      'cafe_no': 'C101',
       'description':
-      'Smooth espresso poured over cold milk and ice. Refreshing and easy to drink at any time of the day.',
+      'A coffee spot in Serdang. Replace this with a short description of the cafe.', // TODO
     },
     {
-      'name': 'Matcha Latte',
-      'image': 'assets/images/coffee2.jpg',
-      'size': 'Medium',
-      'price': 14,
-      'order_no': '1022',
-      'pickup': '8 min',
-      'milk': 'Fresh milk',
-      'sweetness': '30%',
+      'name': 'Nouki Cafe',
+      'image': 'assets/images/nouki.jpg',
+      'area': 'Kuantan',
+      'hours': '10 AM - 10 PM', // TODO
+      'rating': '4.5', // TODO
+      'price_range': 'RM 10-25', // TODO
+      'specialty': 'Matcha Latte', // TODO
+      'cafe_no': 'C102',
       'description':
-      'Creamy matcha whisked with milk. A little sweet, a little earthy, and very smooth.',
+      'A cafe in Kuantan. Replace this with a short description of the cafe.', // TODO
     },
     {
-      'name': 'Caramel Macchiato',
-      'image': 'assets/images/coffee1.jpg',
-      'size': 'Large',
-      'price': 15,
-      'order_no': '1023',
-      'pickup': '6 min',
-      'milk': 'Fresh milk',
-      'sweetness': '70%',
+      'name': 'Hakamis Gourmet',
+      'image': 'assets/images/hakamis.jpg',
+      'area': 'Kuantan',
+      'hours': '11 AM - 11 PM', // TODO
+      'rating': '4.5', // TODO
+      'price_range': 'RM 15-30', // TODO
+      'specialty': 'Signature Dish', // TODO
+      'cafe_no': 'C103',
       'description':
-      'Espresso with steamed milk and a drizzle of caramel on top. Sweet and comforting.',
+      'A gourmet cafe in Kuantan. Replace this with a short description of the cafe.', // TODO
     },
     {
-      'name': 'Americano',
-      'image': 'assets/images/coffee2.jpg',
-      'size': 'Medium',
-      'price': 9,
-      'order_no': '1024',
-      'pickup': '3 min',
-      'milk': 'No milk',
-      'sweetness': '0%',
+      'name': 'Mee Kicap Ipoh',
+      'image': 'assets/images/meekicapipoh.jpg',
+      'area': 'Seri Kembangan',
+      'hours': '8 AM - 9 PM', // TODO
+      'rating': '4.5', // TODO
+      'price_range': 'RM 8-15', // TODO
+      'specialty': 'Mee Kicap', // TODO
+      'cafe_no': 'C104',
       'description':
-      'Espresso topped with hot water. Simple, strong and perfect for a quick wake up.',
-    },
-    {
-      'name': 'Mocha',
-      'image': 'assets/images/coffee1.jpg',
-      'size': 'Small',
-      'price': 13,
-      'order_no': '1025',
-      'pickup': '7 min',
-      'milk': 'Oat milk',
-      'sweetness': '60%',
-      'description':
-      'Espresso, chocolate and steamed milk in one cup. Great when you want something rich.',
+      'A local favourite in Seri Kembangan. Replace this with a short description of the cafe.', // TODO
     },
   ];
 }

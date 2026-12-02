@@ -5,7 +5,7 @@ import '../utils/app_styles.dart';
 import '../widgets/coffee_ticket.dart';
 import '../widgets/drink_card.dart';
 
-// Menu tab. No AppBar here, just a background colour and a SafeArea.
+// Cafes tab. No AppBar here, just a background colour and a SafeArea.
 class MenuScreen extends StatelessWidget {
   const MenuScreen({super.key});
 
@@ -43,7 +43,7 @@ class MenuScreen extends StatelessWidget {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text('What would you like?', style: AppStyles.headLine1),
+                  Text('Find your next cafe', style: AppStyles.headLine1),
                   const SizedBox(height: 20),
 
                   // search box layout
@@ -58,20 +58,20 @@ class MenuScreen extends StatelessWidget {
                         Icon(Icons.search, color: Colors.brown),
                         SizedBox(width: 8),
                         Text(
-                          'Search drinks',
+                          'Search cafes',
                           style: TextStyle(color: Colors.black45),
                         ),
                       ],
                     ),
                   ),
                   const SizedBox(height: 30),
-                  _sectionTitle(context, 'Your orders', AppRoutes.allTickets),
+                  _sectionTitle(context, 'Saved cafes', AppRoutes.allTickets),
                   const SizedBox(height: 16),
                 ],
               ),
             ),
 
-            // only the first 3 tickets here, tap one to see its details
+            // only the first 3 passes here, tap one to see its details
             SingleChildScrollView(
               scrollDirection: Axis.horizontal,
               padding: const EdgeInsets.only(left: 20),
@@ -82,9 +82,9 @@ class MenuScreen extends StatelessWidget {
                     onTap: () => Navigator.pushNamed(
                       context,
                       AppRoutes.ticketDetail,
-                      arguments: index, // pass which ticket was tapped
+                      arguments: index, // pass which cafe was tapped
                     ),
-                    child: CoffeeTicket(drink: AppData.drinks[index]),
+                    child: CoffeeTicket(cafe: AppData.cafes[index]),
                   ),
                 ),
               ),
@@ -93,7 +93,7 @@ class MenuScreen extends StatelessWidget {
             Padding(
               padding: const EdgeInsets.fromLTRB(20, 30, 20, 16),
               child:
-              _sectionTitle(context, 'Popular drinks', AppRoutes.allDrinks),
+              _sectionTitle(context, 'Nearby cafes', AppRoutes.allDrinks),
             ),
 
             SingleChildScrollView(
@@ -101,7 +101,7 @@ class MenuScreen extends StatelessWidget {
               padding: const EdgeInsets.only(left: 20, bottom: 20),
               child: Row(
                 children: List.generate(
-                  AppData.drinks.length,
+                  AppData.cafes.length,
                       (index) => GestureDetector(
                     onTap: () => Navigator.pushNamed(
                       context,
@@ -109,7 +109,7 @@ class MenuScreen extends StatelessWidget {
                       arguments: index,
                     ),
                     child: DrinkCard(
-                      drink: AppData.drinks[index],
+                      cafe: AppData.cafes[index],
                       width: size.width * 0.5,
                     ),
                   ),

@@ -4,7 +4,7 @@ import '../utils/app_routes.dart';
 import '../utils/app_styles.dart';
 import '../widgets/drink_card.dart';
 
-// opened from "View all" on Popular drinks.
+// opened from "View all" on Nearby cafes.
 // GridView.builder makes a grid with 2 cards in every row.
 class DrinksGridScreen extends StatelessWidget {
   const DrinksGridScreen({super.key});
@@ -14,12 +14,12 @@ class DrinksGridScreen extends StatelessWidget {
     return Scaffold(
       backgroundColor: AppStyles.bgColor,
       appBar: AppBar(
-        title: const Text('Popular drinks'),
+        title: const Text('Nearby cafes'),
         backgroundColor: AppStyles.cardColor,
       ),
       body: GridView.builder(
         padding: const EdgeInsets.all(20),
-        itemCount: AppData.drinks.length,
+        itemCount: AppData.cafes.length,
         gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
           crossAxisCount: 2, // 2 columns
           crossAxisSpacing: 16,
@@ -34,7 +34,7 @@ class DrinksGridScreen extends StatelessWidget {
               arguments: index,
             ),
             child: DrinkCard(
-              drink: AppData.drinks[index],
+              cafe: AppData.cafes[index],
               imageHeight: 110,
             ),
           );
