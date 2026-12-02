@@ -1,4 +1,11 @@
 import 'package:flutter/material.dart';
+import 'screens/all_tickets_screen.dart';
+import 'screens/drink_detail_screen.dart';
+import 'screens/drinks_grid_screen.dart';
+import 'screens/menu_screen.dart';
+import 'screens/search_screen.dart';
+import 'screens/ticket_detail_screen.dart';
+import 'utils/app_routes.dart';
 
 void main() {
   runApp(const MyApp());
@@ -13,10 +20,90 @@ class MyApp extends StatelessWidget {
       debugShowCheckedModeBanner: false, // remove the debug ribbon
       title: 'Coffee Gallery',
       theme: ThemeData(useMaterial3: true, colorSchemeSeed: Colors.brown),
-      home: const GalleryPage(),
+      home: const MainShell(),
+      // named routes: Navigator.pushNamed(context, name) opens these
+      routes: {
+        AppRoutes.allTickets: (context) => const AllTicketsScreen(),
+        AppRoutes.ticketDetail: (context) => const TicketDetailScreen(),
+        AppRoutes.allDrinks: (context) => const DrinksGridScreen(),
+        AppRoutes.drinkDetail: (context) => const DrinkDetailScreen(),
+      },
     );
   }
 }
+
+// holds the bottom bar and switches between the tabs
+class MainShell extends StatefulWidget {
+  const MainShell({super.key});
+
+  @override
+  State<MainShell> createState() => _MainShellState();
+}
+
+class _MainShellState extends State<MainShell> {
+  // which tab is selected (0 = Home)
+  int _selectedIndex = 0;
+
+  // one page per tab, same order as the bar items below
+  static const List<Widget> _pages = [
+    GalleryPage(),
+    MenuScreen(),
+    SearchScreen(),
+    PlaceholderPage(title: 'Profile'),
+  ];
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      // IndexedStack keeps every page alive, so the gallery doesn't reset
+      body: IndexedStack(index: _selectedIndex, children: _pages),
+      bottomNavigationBar: BottomNavigationBar(
+        currentIndex: _selectedIndex,
+        type: BottomNavigationBarType.fixed,
+        selectedItemColor: Colors.brown,
+        unselectedItemColor: Colors.black45,
+        // when a tab is tapped, remember it and redraw
+        onTap: (index) {
+          setState(() {
+            _selectedIndex = index;
+          });
+        },
+        items: const [
+          BottomNavigationBarItem(icon: Icon(Icons.home), label: 'Home'),
+          BottomNavigationBarItem(icon: Icon(Icons.local_cafe), label: 'Menu'),
+          BottomNavigationBarItem(icon: Icon(Icons.search), label: 'Search'),
+          BottomNavigationBarItem(icon: Icon(Icons.person), label: 'Profile'),
+        ],
+      ),
+    );
+  }
+}
+
+// temporary page for the tab I haven't built yet
+class PlaceholderPage extends StatelessWidget {
+  final String title;
+
+  const PlaceholderPage({super.key, required this.title});
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      backgroundColor: const Color(0xFFF7F0E8),
+      appBar: AppBar(
+        title: Text(title),
+        backgroundColor: const Color(0xFFEADBC8),
+      ),
+      body: Center(
+        child: Text(
+          '$title page coming soon',
+          style: const TextStyle(fontSize: 18),
+        ),
+      ),
+    );
+  }
+}
+
+// ---------- Lab 2 part: the coffee gallery (Home tab) ----------
 
 // one coffee photo + its caption
 class CoffeeItem {
@@ -88,10 +175,10 @@ class _GalleryPageState extends State<GalleryPage> {
               color: const Color(0xFFEADBC8),
               borderRadius: BorderRadius.circular(16),
             ),
-            child: Column(
+            child: const Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                const Row(
+                Row(
                   children: [
                     Icon(Icons.format_quote, color: Colors.brown),
                     SizedBox(width: 8),
@@ -104,8 +191,8 @@ class _GalleryPageState extends State<GalleryPage> {
                     ),
                   ],
                 ),
-                const SizedBox(height: 8),
-                const Text(
+                SizedBox(height: 8),
+                Text(
                   quote,
                   style: TextStyle(
                     fontSize: 16,
