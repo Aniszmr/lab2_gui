@@ -6,6 +6,7 @@ import 'screens/menu_screen.dart';
 import 'screens/search_screen.dart';
 import 'screens/ticket_detail_screen.dart';
 import 'utils/app_routes.dart';
+import 'screens/profile_screen.dart';
 
 void main() {
   runApp(const MyApp());
@@ -45,11 +46,11 @@ class _MainShellState extends State<MainShell> {
   int _selectedIndex = 0;
 
   // one page per tab, same order as the bar items below
-  static const List<Widget> _pages = [
+  final List<Widget> _pages = const [
     GalleryPage(),
     MenuScreen(),
     SearchScreen(),
-    PlaceholderPage(title: 'Profile'),
+    ProfileScreen(),
   ];
 
   @override
